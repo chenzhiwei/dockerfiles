@@ -4,12 +4,9 @@ FROM docker.io/library/ubuntu:latest AS builder
 
 RUN apt update && apt install -y curl jq
 
-RUN ARCH=$(uname -m | sed -e 's/x86_64/amd64/' -e 's/aarch64/arm64/') \
-    && VERSION=$(curl -s https://api.github.com/repos/MetaCubeX/mihomo/releases/latest | jq -r .name) \
-    && curl -LO https://github.com/MetaCubeX/mihomo/releases/download/${VERSION}/mihomo-linux-${ARCH}-${VERSION}.gz \
-    && gunzip mihomo-linux-*.gz \
-    && chmod +x mihomo-linux-* \
-    && mv mihomo-linux-* clash
+RUN ARCH=$(uname -m) \
+    && curl -L -o clash https://github.com/oxi-proxy/clash-rs/releases/latest/download/clash-rs-x86_64-unknown-linux-gnu \
+    && chmod +x clash
 
 FROM docker.io/library/ubuntu:latest
 
