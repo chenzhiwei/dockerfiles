@@ -2,7 +2,7 @@
 # podman manifest push docker.io/siji/clash:latest docker.io/siji/clash:latest
 FROM docker.io/library/ubuntu:latest AS builder
 
-RUN apt update && apt install -y curl jq
+RUN apt update && apt install -y curl
 
 RUN ARCH=$(uname -m) \
     && curl -L -o clash https://github.com/oxi-proxy/clash-rs/releases/latest/download/clash-rs-x86_64-unknown-linux-gnu \
