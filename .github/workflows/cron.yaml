@@ -32,14 +32,14 @@ jobs:
     steps:
 
     - name: checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
       with:
         fetch-depth: 1
 
     - name: install podman
       run: |
         sudo apt update
-        sudo apt -y install podman qemu-user-static
+        sudo apt -y install podman qemu-user-binfmt
 
     - name: quay login
       uses: redhat-actions/podman-login@v1
